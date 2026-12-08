@@ -2,7 +2,7 @@
 
 A 4 KB checkers engine (English draughts, OpenSpiel dialect) for the
 make.fun `tiny-checkers-01-run-20261201` bounty. Single file `main.py`
-(4,095 bytes): an LZMA-packed payload holding a bitboard alpha-beta
+(4,088 bytes): a kit-compressed (`makefun compress`) payload holding a bitboard alpha-beta
 search with transposition table, history heuristic and PVS/LMR-style
 pruning, plus an NNUE evaluation (student network, 12 hidden units),
 under a deterministic fixed node budget per move — no clock, no
@@ -11,12 +11,13 @@ randomness, no model calls. Move generation verified 0 errors on
 
 ## Verified numbers (grade-local, --driver process)
 
-- Trial-0: **Elo 1522**, 2W/17D/5L, live 270.8 s (clock 360 s),
-  replay matched byte for byte.
-- Instances 7: **mean Elo 1508.3** (90% interval 1492–1524),
-  7/7 trials finished, 0 nondeterministic, all replays matched.
-- Local match vs house `nodes-125k` (1385): 7W/16D/1L, ~1489 BayesElo,
-  233.8–237.0 s / 24 games, max move 449 ms.
+- Trial-0 (pre-edit binary, 4,080 bytes): **Elo 1570**, 4W/18D/2L,
+  live 264.9 s (clock 360 s), replay matched byte for byte.
+- Instances 3 (final binary, 4,088 bytes): **mean Elo 1486.7**
+  (90% interval 1446–1527; trials 1469 / 1477 / 1514),
+  3/3 trials finished, 0 nondeterministic, all replays matched.
+- Local checks: movegen 0 errors on 2,769 oracle positions,
+  NNUE eval RMSE 30.31 cp, packed-vs-readable 0/25 move diffs.
 
 ## Run
 
